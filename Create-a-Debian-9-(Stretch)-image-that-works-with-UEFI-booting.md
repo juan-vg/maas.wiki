@@ -49,6 +49,7 @@ root@maas:~/custom-oses# maas $MAAS_USER boot-resources create name=custom/debia
 Edit the file _/etc/maas/preseeds/curtin_userdata_custom_ and add the following contents at the top of the file (after the cloud-config comment)
 
 ```
+#cloud-config
 early_commands:
   000_update_repositories: apt update
   010_install_apt_https: apt install -y apt-transport-https ca-certificates
@@ -57,6 +58,7 @@ kernel:
   fallback-package: linux-image-amd64
   package: linux-image-amd64
 
+[...]
 ```
 
 ### References
