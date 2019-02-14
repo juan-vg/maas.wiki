@@ -15,7 +15,7 @@ root@maas:~/custom-oses# mkdir /mnt/custom-os-loop
 root@maas:~/custom-oses# mount -o rw,loop,offset=1048576,sync debian-9.7.0-openstack-amd64.raw /mnt/custom-os-loop
 root@maas:~/custom-oses# chroot /mnt/custom-os-loop
 root@maas:/# apt update
-root@maas:/# apt install apt-transport-https ca-certificates
+root@maas:/# apt install -y apt-transport-https ca-certificates
 root@maas:/# echo "deb http://ftp.debian.org/debian buster main contrib non-free" >> /etc/apt/sources.list
 root@maas:/# apt update
 root@maas:/# exit
@@ -42,6 +42,21 @@ root@maas:~/custom-oses# MAAS_API_KEY="my-maas-api-key"
 root@maas:~/custom-oses# MAAS_API_SERVER="http://10.10.10.1:5240/MAAS"
 root@maas:~/custom-oses# maas login $MAAS_USER $MAAS_API_SERVER $MAAS_API_KEY
 root@maas:~/custom-oses# maas $MAAS_USER boot-resources create name=custom/debian970 title="debian-9.7.0" architecture=amd64/generic content@=debian-9.7.0-amd64.tgz
+```
+
+## Customize the curtin preseed config
+
+Edit the file _/etc/maas/preseeds/curtin_userdata_custom_ and add the following contents at the top of the file (after the cloud-config comment)
+
+```
+early_commands:
+  000_update_repositories: apt update
+  010_install_apt_https: apt install -y apt-transport-https ca-certificates
+
+kernel:
+  fallback-package: linux-image-amd64
+  package: linux-image-amd64
+
 ```
 
 ### References
