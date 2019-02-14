@@ -8,7 +8,7 @@ root@maas:~/custom-oses# wget http://cdimage.debian.org/cdimage/openstack/9.7.0/
 
 ## Customize the image
 
-Here we're going to add the **buster** (Debian 10) repos in order to allow the OS to install certain _-not currently present-_ packages in a later stage (curtin) in order to allow **UEFI booting**.
+Here we're going to add the **buster** (Debian 10) repos in order to allow the OS to install certain _-not currently present-_ packages (mainly grub-efi-amd64-signed and shim-signed) in a later stage (curtin install) in order to allow **UEFI booting**. Don't worry about breaking the system with this, as cloud-init will replace the sources with the proper ones on the first boot.
  
 ```
 root@maas:~/custom-oses# mkdir /mnt/custom-os-loop
@@ -43,8 +43,6 @@ root@maas:~/custom-oses# MAAS_API_SERVER="http://10.10.10.1:5240/MAAS"
 root@maas:~/custom-oses# maas login $MAAS_USER $MAAS_API_SERVER $MAAS_API_KEY
 root@maas:~/custom-oses# maas $MAAS_USER boot-resources create name=custom/debian970 title="debian-9.7.0" architecture=amd64/generic content@=debian-9.7.0-amd64.tgz
 ```
-
-
 
 ### References
 - Shawn @ askubuntu: [https://askubuntu.com/questions/882911/how-do-i-use-maas-to-create-a-debian-image](https://askubuntu.com/a/973247)
