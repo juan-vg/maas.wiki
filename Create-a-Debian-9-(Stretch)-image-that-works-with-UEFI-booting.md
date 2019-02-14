@@ -6,7 +6,7 @@
 root@maas:~/custom-oses# wget http://cdimage.debian.org/cdimage/openstack/9.7.0/debian-9.7.0-openstack-amd64.raw
 ```
 
-## Customize the image
+## Customize the OS image
 
 Here we're going to add the **buster** (Debian 10) repos in order to allow the OS to install certain _-not currently present-_ packages (mainly grub-efi-amd64-signed and shim-signed) in a later stage (curtin install) in order to allow **UEFI booting**. Don't worry about breaking the system with this, as cloud-init will replace the sources with the proper ones on the first boot.
  
