@@ -1,0 +1,50 @@
+# Create a Debian 9.7.0 image for MaaS
+
+## Get the (cloud) image
+
+```
+root@maas:~/custom-oses# wget http://cdimage.debian.org/cdimage/openstack/9.7.0/debian-9.7.0-openstack-amd64.raw
+```
+
+## Customize the image
+
+Here we're going to add the **buster** (Debian 10) repos in order to allow the OS to install certain _-not currently present-_ packages in a later stage (curtin) in order to allow **UEFI booting**.
+ 
+```
+root@maas:~/custom-oses# mkdir /mnt/custom-os-loop
+root@maas:~/custom-oses# mount -o rw,loop,offset=1048576,sync debian-9.7.0-openstack-amd64.raw /mnt/custom-os-loop
+root@maas:~/custom-oses# chroot /mnt/custom-os-loop
+root@maas:/# apt update
+root@maas:/# apt install apt-transport-https ca-certificates
+root@maas:/# echo "deb http://ftp.debian.org/debian buster main contrib non-free" >> /etc/apt/sources.list
+root@maas:/# apt update
+root@maas:/# exit
+root@maas:~/custom-oses# umount /mnt/custom-os-loop
+```
+
+## Upload to MaaS
+
+First of all we must change the format of the image from _raw_ to _gzipped tarball_
+
+```
+root@maas:~/custom-oses# mount -o ro,loop,offset=1048576 debian-9.7.0-openstack-amd64.raw /mnt/custom-os-loop
+root@maas:~/custom-oses# cd /mnt/custom-os-loop
+root@maas:/mnt/custom-os-loop# tar czvf ~/custom-oses/debian-9.7.0-amd64.tgz .
+root@maas:/mnt/custom-os-loop# cd ~/custom-oses
+root@maas:~/custom-oses# umount /mnt/custom-os-loop
+```
+
+And then upload it to MaaS
+
+```
+root@maas:~/custom-oses# MAAS_USER="root"
+root@maas:~/custom-oses# MAAS_API_KEY="my-maas-api-key"
+root@maas:~/custom-oses# MAAS_API_SERVER="http://10.10.10.1:5240/MAAS"
+root@maas:~/custom-oses# maas login $MAAS_USER $MAAS_API_SERVER $MAAS_API_KEY
+root@maas:~/custom-oses# maas $MAAS_USER boot-resources create name=custom/debian970 title="debian-9.7.0" architecture=amd64/generic content@=debian-9.7.0-amd64.tgz
+```
+
+
+
+### References
+- Shawn @ askubuntu: [https://askubuntu.com/questions/882911/how-do-i-use-maas-to-create-a-debian-image](https://askubuntu.com/a/973247)
