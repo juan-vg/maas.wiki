@@ -3,7 +3,7 @@
 ## Get the (cloud) image
 
 ```
-root@maas:~/custom-oses# wget http://cdimage.debian.org/cdimage/openstack/9.7.0/debian-9.7.0-openstack-amd64.raw
+root@maas:~/custom-oses# wget http://cdimage.debian.org/cdimage/openstack/archive/9.7.0/debian-9.7.0-openstack-amd64.raw
 ```
 
 ## Customize the OS image
