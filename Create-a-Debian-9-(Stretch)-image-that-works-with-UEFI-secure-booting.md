@@ -18,6 +18,13 @@ root@maas:/# apt update
 root@maas:/# apt install -y apt-transport-https ca-certificates
 root@maas:/# echo "deb http://ftp.debian.org/debian buster main contrib non-free" >> /etc/apt/sources.list
 root@maas:/# apt update
+```
+
+Even though the MaaS server has the DNS server config and it's going to configure the node's network interfaces according to that, the name servers are not being set properly. In order to solve that we are going to set our custom nameservers in the _resolv.conf_ file
+
+```
+root@maas:/# echo "nameserver 1.1.1.1" > /etc/resolv.conf
+root@maas:/# echo "nameserver 8.8.8.8" >> /etc/resolv.conf
 root@maas:/# exit
 root@maas:~/custom-oses# umount /mnt/custom-os-loop
 ```
