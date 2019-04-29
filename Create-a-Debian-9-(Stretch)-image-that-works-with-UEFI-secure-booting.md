@@ -8,14 +8,14 @@ root@maas:~/custom-oses# wget http://cdimage.debian.org/cdimage/openstack/archiv
 
 ## Customize the OS image
 
-Here we're going to add the **buster** (Debian 10) repos in order to allow the OS to install certain _-not currently present-_ packages (mainly grub-efi-amd64-signed and shim-signed) in a later stage (curtin install) in order to allow **UEFI booting**. Don't worry about breaking the system with this, as cloud-init will replace the sources with the proper ones on the first boot.
+Here we're going to install some required packages and add the **buster** (Debian 10) repos in order to allow the OS to install certain _-not currently present-_ packages (mainly grub-efi-amd64-signed and shim-signed) in a later stage (curtin install) in order to allow **UEFI booting**. Don't worry about breaking the system with this, as cloud-init will replace the sources with the proper ones on the first boot.
  
 ```
 root@maas:~/custom-oses# mkdir /mnt/custom-os-loop
 root@maas:~/custom-oses# mount -o rw,loop,offset=1048576,sync debian-9.7.0-openstack-amd64.raw /mnt/custom-os-loop
 root@maas:~/custom-oses# chroot /mnt/custom-os-loop
 root@maas:/# apt update
-root@maas:/# apt install -y apt-transport-https ca-certificates
+root@maas:/# apt install -y apt-transport-https ca-certificates efibootmgr
 root@maas:/# echo "deb http://ftp.debian.org/debian buster main contrib non-free" >> /etc/apt/sources.list
 root@maas:/# apt update
 ```
