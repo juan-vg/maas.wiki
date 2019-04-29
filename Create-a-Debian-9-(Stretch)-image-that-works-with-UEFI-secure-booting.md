@@ -1,4 +1,4 @@
-# Create a Debian 9.7.0 image for MaaS
+# Create a Debian 9.X image for MaaS
 
 ## Get the (cloud) image
 
