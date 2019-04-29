@@ -15,7 +15,8 @@ root@maas:~/custom-oses# mkdir /mnt/custom-os-loop
 root@maas:~/custom-oses# mount -o rw,loop,offset=1048576,sync debian-9.7.0-openstack-amd64.raw /mnt/custom-os-loop
 root@maas:~/custom-oses# chroot /mnt/custom-os-loop
 root@maas:/# apt update
-root@maas:/# apt install -y apt-transport-https ca-certificates efibootmgr
+root@maas:/# apt install -y apt-transport-https ca-certificates efibootmgr xfsprogs
+root@maas:/# apt-mark hold xfsprogs
 root@maas:/# echo "deb http://ftp.debian.org/debian buster main contrib non-free" >> /etc/apt/sources.list
 root@maas:/# apt update
 ```
